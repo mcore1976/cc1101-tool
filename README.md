@@ -373,7 +373,8 @@ Corrected bug in showbit() function, all the thanks go to  jps1x2.
 08.02.2024
 Corrected bug in scan() function (not accepting MHz fractions in frequency range), all the thanks go to chris4soft 
 
-
+30.12.2026
+Added Raspberry RP2040-ZERO / RP2040-ONE version. To compile it you need to replace SmartRC_CC1101.cpp library file in your Arduino directory ~/Arduino/libraries/SmartRC-CC1101-Driver-Lib/SmartRC_CC1101.cpp   or simply upload directly UF2 file to RP2040 board ( while holding BOOT key attach over USB to PC and simply drag the UF2 file to the flash drive ) 
   
 Known Bugs : sometimes RX command does not work correctly after many big frames have been received (in packet mode, not in async mode). This may be due to some memory leak in SmartRC library. Still checking what is the reason. Keep attention to putting an argument <microseconds> to rxraw, playraw command - otherwise ESP8266 are restarting themselves when wifi in use (stack overflow).
     
