@@ -29,20 +29,25 @@
 #define EPROMSIZE 512             // Size of EEPROM in your Arduino chip
 #define BUF_LENGTH 256             // Buffer for the incoming command.
 
-// The RX LED has a defined RP2040
+// The LED has a defined RP2040-ZERO Tricolor LED programmable device
+// You need to attach Adafruit Neopixel Library
 Adafruit_NeoPixel rgb(
     RGB_COUNT,
     RGB_PIN,
     NEO_GRB + NEO_KHZ800
 );
 
+
 //RP2040 pins SPI0
-byte sck = 2;  // GP2 pin #3 on right edge RP2040-ZERO  
-byte miso = 4; // GP4 pin #5 on right edge RP2040-ZERO
-byte mosi = 3; // GP3 pin #4 on right edge RP2040-ZERO
-byte ss = 5;   // GP5 pin #6 on right edge RP2040-ZERO
-int gdo0 = 7;  // GP7 pin #8 on right edge RP2040-ZERO
-int gdo2 = 6;  // not connected to RP2040-ZERO
+byte sck = 2;  // GP2 pin #2 on right edge RP2040-ZERO to  pin 5 on EBYTE E07-M1101D
+byte miso = 4; // GP4 pin #4 on right edge RP2040-ZERO to  pin 7 on EBYTE E07-M1101D
+byte mosi = 3; // GP3 pin #3 on right edge RP2040-ZERO to  pin 6 on EBYTE E07-M1101D
+byte ss = 5;   // GP5 pin #5 on right edge RP2040-ZERO to  pin 4 on EBYTE E07-M1101D
+int gdo0 = 7;  // GP7 pin #7 on right edge RP2040-ZERO to  pin 3 on EBYTE E07-M1101D
+int gdo2 = 6;  // GP6 pin #6 on right edge RP2040-ZERO to  pin 8 on EBYTE E07-M1101D
+// REMEMBER to connect 3V3 pin of RP2040 to VCC/VDD on E07-M1101D
+// REMEMBER to connect GND pin of RP2040 to GND on E07-M1101D
+
 
 // position in big recording buffer
 int bigrecordingbufferpos = 0; 
@@ -699,8 +704,8 @@ static void exec(char *cmdline)
         Serial.print(F("\r\nReplaying RAW data from the buffer...\r\n"));
         pinMode(gdo0, OUTPUT);
 
-        // blink LED RX - only for Arduino Pro Micro
-        rgb.setPixelColor(0, rgb.Color(0, 30, 0)); rgb.show();
+        // blink LED TX - only for Arduino RP2040-ZERO
+        rgb.setPixelColor(0, rgb.Color(30, 0, 0)); rgb.show();
         
         for (int i=1; i<RECORDINGBUFFERSIZE ; i++)  
            { 
@@ -712,7 +717,7 @@ static void exec(char *cmdline)
                }; 
            }
 
-        // blink LED RX - only for Arduino Pro Micro
+        // blink LED TX - only for Arduino RP2040-ZERO
         rgb.setPixelColor(0, rgb.Color(0, 0, 0)); rgb.show();  // set the RX LED OFF
         
         Serial.print(F("\r\nReplaying RAW data complete.\r\n\r\n"));
@@ -886,8 +891,8 @@ static void exec(char *cmdline)
           bigrecordingbufferpos = 0;
           if (framesinbigrecordingbuffer >0)
           {
-            // blink LED RX - only for Arduino Pro Micro
-            rgb.setPixelColor(0, rgb.Color(0, 30, 0)); rgb.show();
+            // blink LED TX - only for Arduino RP2040-ZERO
+            rgb.setPixelColor(0, rgb.Color(30, 0, 0)); rgb.show();
 
             // start reading and sending frames from the buffer : FIFO
             for (int i=1; i<=framesinbigrecordingbuffer ; i++)  
@@ -906,8 +911,8 @@ static void exec(char *cmdline)
                   if ( bigrecordingbufferpos > RECORDINGBUFFERSIZE) break;
                  // 
                };
-            // blink LED RX - only for Arduino Pro Micro
-            rgb.setPixelColor(0, rgb.Color(0, 0, 0)); rgb.show();  // set the RX LED OFF   
+            // blink LED TX - only for Arduino RP2040-ZERO
+            rgb.setPixelColor(0, rgb.Color(0, 0, 0)); rgb.show();  // set the TX LED OFF   
           }; // end of IF framesinrecordingbuffer  
         
           // rewind buffer position
@@ -1176,7 +1181,7 @@ void setup() {
         ELECHOUSE_cc1101.setCCMode(1);
         ELECHOUSE_cc1101.setModulation(2);
         ELECHOUSE_cc1101.setMHZ(433.92);
-        // enabling LED on RP2040-zero and RP2040-ONE boards
+        // enabling LED on RP2040-zero and RP2040-ONE boards, GREEN for RX, RED for TX
         rgb.begin();
         rgb.setBrightness(30);
         rgb.clear();
@@ -1204,8 +1209,8 @@ void loop() {
     // handling CHAT MODE     
     if (chatmode == 1) 
        { 
-            // blink LED RX - only for Arduino Pro Micro
-            rgb.setPixelColor(0, rgb.Color(0, 30, 0)); rgb.show();
+            // blink LED TX - only for Arduino RP2040-ZERO
+            rgb.setPixelColor(0, rgb.Color(30, 0, 0)); rgb.show();
             
             // clear serial port buffer index
             i = 0;
@@ -1238,8 +1243,8 @@ void loop() {
             // send these data to radio over CC1101
             ELECHOUSE_cc1101.SendData((char*)ccsendingbuffer);
 
-            // blink LED RX - only for Arduino Pro Micro
-            rgb.setPixelColor(0, rgb.Color(0, 0, 0)); rgb.show();  // set the RX LED OFF
+            // blink LED TX - only for Arduino Pro Micro
+            rgb.setPixelColor(0, rgb.Color(0, 0, 0)); rgb.show();  // set the TX LED OFF
                 
        }
     // handling CLI commands processing
@@ -1272,7 +1277,7 @@ void loop() {
    //Checks whether something has been received.
   if (ELECHOUSE_cc1101.CheckReceiveFlag() && (receivingmode == 1 || recordingmode == 1 || chatmode == 1) )
       {
-       // blink LED RX - only for Arduino Pro Micro
+       // blink LED RX - only for Arduino RP2040-ZERO
        rgb.setPixelColor(0, rgb.Color(0, 30, 0)); rgb.show();
 
        //CRC Check. If "setCrc(false)" crc returns always OK!
@@ -1337,7 +1342,7 @@ void loop() {
  
           };   // end of CRC check IF
 
-       // blink LED RX - only for Arduino Pro Micro
+       // blink LED RX - only for Arduino RP2040-ZERO
        rgb.setPixelColor(0, rgb.Color(0, 0, 0)); rgb.show();  // set the RX LED OFF
 
       };   // end of Check receive flag if
@@ -1349,12 +1354,12 @@ void loop() {
         randomSeed(analogRead(0));
         for (i = 0; i<60; i++)
            { ccsendingbuffer[i] = (byte)random(255);  };        
-        // blink LED RX - only for Arduino Pro Micro
-        rgb.setPixelColor(0, rgb.Color(0, 30, 0)); rgb.show();
+        // blink LED TX - only for Arduino RP2040-ZERO
+        rgb.setPixelColor(0, rgb.Color(30, 0, 0)); rgb.show();
         // send these data to radio over CC1101
         ELECHOUSE_cc1101.SendData(ccsendingbuffer,60);
-        // blink LED RX - only for Arduino Pro Micro
-        rgb.setPixelColor(0, rgb.Color(0, 0, 0)); rgb.show();  // set the RX LED OFF    
+        // blink LED TX - only for Arduino Pro Micro
+        rgb.setPixelColor(0, rgb.Color(0, 0, 0)); rgb.show();  // set the TX LED OFF    
       };
  
 }  // end of main LOOP
