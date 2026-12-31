@@ -26,7 +26,7 @@
 
 #define CCBUFFERSIZE 64
 #define RECORDINGBUFFERSIZE 4096   // Buffer for recording the frames
-#define EPROMSIZE 512             // Size of EEPROM in your Arduino chip
+#define EPROMSIZE 4096             // Size of EEPROM Flash in RP2040-ZERO 
 #define BUF_LENGTH 256             // Buffer for the incoming command.
 
 // The LED has a defined RP2040-ZERO Tricolor LED programmable device
@@ -1075,7 +1075,11 @@ static void exec(char *cmdline)
            {  // copying byte after byte from SRAM to EEPROM
             EEPROM.write(setting, bigrecordingbuffer[setting] );
            }
-        Serial.print(F("\r\nSaving complete.\r\n\r\n"));
+        if (EEPROM.commit()) { // Faktyczny zapis bufora RAM do pamięci Flash
+            Serial.print(F("\r\nSaving complete.\r\n\r\n"));
+            } else {
+            Serial.print(F("\r\nERROR: EEPROM commit failed!\r\n\r\n"));
+            }
                  
     // handling LOAD command
     } else if (strcmp_P(command, PSTR("load")) == 0) {     
@@ -1132,6 +1136,8 @@ void setup() {
 
      // initialize USB Serial Port CDC
      Serial.begin(115200);
+     // initialize EEPROM Flash saving
+     EEPROM.begin(EPROMSIZE);
 
      while (!Serial) {
         ; // wait until USB CDC port connects... Needed for Leonardo only
