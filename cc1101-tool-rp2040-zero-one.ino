@@ -549,7 +549,8 @@ static void exec(char *cmdline)
              {
              for(int j = (setting2 - 1); j > -1; j--)  // j bits in a value brute
                {
-                 digitalWrite(gdo0, bitRead(brute, j)); // Set GDO0 according to actual brute force value
+                 // digitalWrite(gdo0, bitRead(brute, j)); // Set GDO0 according to actual brute force value
+                 digitalWrite(gdo0, (int)((((unsigned long)brute) >> j) & 0x01));  // corrections because macro does not work, all the thanks to BatrakovSV                  
                  delayMicroseconds(setting);            // delay for selected sampling interval
                }; // end of J loop
              };  // end of K loop
