@@ -714,7 +714,8 @@ static void exec(char *cmdline)
              digitalWrite(LED_BUILTIN, HIGH);
              for(int j = setting2; j > 0; j--)  // j bits in a value brute
                {
-                 digitalWrite(gdo0, bitRead(brute, j)); // Set GDO0 according to actual brute force value
+                 // digitalWrite(gdo0, bitRead(brute, j)); // Set GDO0 according to actual brute force value
+                 digitalWrite(gdo0, (int)((((unsigned long)brute) >> j) & 0x01)); // Correction thanks to BatrakovSV
                  delayMicroseconds(setting);            // delay for selected sampling interval
                }; 
              // checking if key pressed
