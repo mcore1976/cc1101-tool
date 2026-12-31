@@ -246,15 +246,15 @@ byte gdo2 = 5; // D2
 
 ----
 
-Example for Raspberry Pi Pico / RP2040 board - ATTENTION ! I HAVE TESTED THIS BOARD AND IT USES 3.3V LOGIC 
+Example for Raspberry Pi Pico / RP2040-ONE and RP2040-ZERO board - ATTENTION ! I HAVE TESTED THIS BOARD AND IT USES 3.3V LOGIC 
+This requires PATCHED version of SmartRC library (attached CPP file to replace in your Arduino Library SmartRC directory) 
+Because the original SmartRC library does not support RP2040 chips
 
 #define RECORDINGBUFFERSIZE 4096   // Buffer for recording the frames
 
-#define EPROMSIZE 512             // Size of EEPROM in your Arduino chip. 
+#define EPROMSIZE 4096             // Size of EEPROM in your Arduino chip. 
 
-// defining PINs for Raspberry Pi Pico 
-
-// see pinout:  https://cdn-learn.adafruit.com/assets/assets/000/099/339/original/raspberry_pi_Pico-R3-Pinout-narrow.png
+// defining PINs for Raspberry Pi Pico - RP2040-ZERO or RP2040-ONE
 
 byte sck = 2;  
 
@@ -269,15 +269,6 @@ int gdo0 = 7;
 int gdo2 = 6;
 
 
-Attention ! There may be different SPI pins set for your Pico board :
-
-byte miso = 16;
-
-byte ss = 17; 
-
-byte mosi = 19;
-
-byte sck = 18;
 
 
 
