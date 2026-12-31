@@ -246,8 +246,8 @@ byte gdo2 = 5; // D2
 
 ----
 
-Example for Raspberry Pi Pico / RP2040-ONE and RP2040-ZERO board - ATTENTION ! I HAVE TESTED THIS BOARD AND IT USES 3.3V LOGIC 
-This requires PATCHED version of SmartRC library (attached CPP file to replace in your Arduino Library SmartRC directory) 
+Example for Raspberry Pi Pico / RP2040-ONE and RP2040-ZERO board - ATTENTION ! 
+This code requires PATCHED version of SmartRC library (attached CPP file to replace in your Arduino Library SmartRC directory) 
 Because the original SmartRC library does not support RP2040 chips
 
 #define RECORDINGBUFFERSIZE 4096   // Buffer for recording the frames
