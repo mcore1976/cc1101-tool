@@ -21,6 +21,8 @@
 #include <SPI.h>
 #include <EEPROM.h>
 #include <Adafruit_NeoPixel.h>
+#include <pico/util/queue.h>
+
 #define RGB_PIN 16
 #define RGB_COUNT 1
 
@@ -38,9 +40,6 @@ NCMEthernetlwIP eth;
 
 // Serwer HTTP
 WebServer webServer(80);
-
-#include <NCMEthernetlwIP.h>
-#include <WebServer.h>
 
 // Address RP2040 of virtual USB Ethernet port - you may change it according to your needs
 IPAddress picoIP(192, 168, 7, 1);
@@ -109,16 +108,11 @@ byte textbuffer[BUF_LENGTH];
 
 
 // ======================================================
-// WWW <-> CLI transport
-// Implementacja kolejek zostanie dodana w następnym kroku.
+// WWW <-> CLI transport 
 // ======================================================
 
 bool webCliSubmit(const char *command);
 size_t webCliRead(char *buffer, size_t maxLength);
-
-
-
-#include <pico/util/queue.h>
 
 // ======================================================
 // INTER-CORE COMMUNICATION
@@ -141,11 +135,11 @@ class CLIStream : public Print {
 
 public:
 
-    // Przywraca przeciążenia write() z klasy Print
+    // overload of write() form the Class Print
     using Print::write;
 
     void begin() {
-        // Kolejki inicjalizuje Core #0.
+        // Initializing queues on Core #0
     }
 
     int available() {
@@ -1685,22 +1679,16 @@ void setup1() {
     gdo0 = 7;
     gdo2 = 6;
 
-    // Najpierw konfigurujemy piny biblioteki
+    // First we need to configure SmartRC library for correct pin setup
     ELECHOUSE_cc1101.setSpiPin(sck, miso, mosi, ss);
     ELECHOUSE_cc1101.setGDO(gdo0, gdo2);
 
-    // Inicjalizacja CC1101
+    // Now initializiing CC1101
     Serial.println("Starting CC1101...");
 
     ELECHOUSE_cc1101.Init();
 
     delay(100);
-
-    byte version =
-        ELECHOUSE_cc1101.SpiReadStatus(0x31);
-
-    Serial.print("VERSION after Init: 0x");
-    Serial.println(version, HEX);
 
     bool connected = ELECHOUSE_cc1101.getCC1101();
 
@@ -1710,10 +1698,12 @@ void setup1() {
     if (connected) {
         Serial.println("CC1101 initialization OK");
 
+        // setting default RADIO parameters
         ELECHOUSE_cc1101.setGDO0(gdo0);
         ELECHOUSE_cc1101.setCCMode(1);
         ELECHOUSE_cc1101.setModulation(2);
         ELECHOUSE_cc1101.setMHZ(433.92);
+        
         // enabling LED on RP2040-zero and RP2040-ONE boards, GREEN for RX, RED for TX
         rgb.begin();
         rgb.setBrightness(30);
