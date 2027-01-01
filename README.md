@@ -370,7 +370,10 @@ Example scenario for WIFI / telnet connection when ESP8266 is WIFI client :
 
 31.12.2026
 - Fixed BRUTE force attack thanks to BatrakovSV for finding the flaws in original Arduino macro
+
+01.01.2027
+- Added RP2040-ZERO WEB SERVER edition. After connecting over USB to Android / Mac / Linux / Windows it appears as Ethernet card over USB. Connect with web browser to http://192.168.7.1 after few minutes to operate through WWW interface. If you want different IPs change in the beginning of the source code. It uses DHCP to assign IP and Gateway to the PC / phone.
   
 Known Bugs : sometimes RX command does not work correctly after many big frames have been received (in packet mode, not in async mode). This may be due to some memory leak in SmartRC library. Still checking what is the reason. Keep attention to putting an argument <microseconds> to rxraw, playraw command - otherwise ESP8266 are restarting themselves when wifi in use (stack overflow).
     
-    
+ 
