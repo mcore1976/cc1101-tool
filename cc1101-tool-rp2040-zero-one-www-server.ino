@@ -199,9 +199,7 @@ bool webCliSubmit(const char *command) {
         return false;
     }
 
-    if (chatmode != 0) {
-         return false;
-    }
+
     size_t len = strlen(command);
 
     if (len == 0 || len >= BUF_LENGTH) {
