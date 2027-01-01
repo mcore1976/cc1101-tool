@@ -130,15 +130,21 @@ GND <-> CC1101 GND
 
 
 If you are using RP2040 boards you can leverage Ethernet over USB connection directly to the RP2040 chip. It will appear in your PC as Ethernet card after you select appropriate driver and you may further attach over WWW browser to http://192.168.7.1  to use CC1101-tool.
-To get a Raspberry Pi Pico (or Pico W / Pico 2) running a CDC NCM (Network Control Model) Ethernet-over-USB connection working on Windows, you do not need to download a separate third-party driver. Windows 10 (version 1903+) and Windows 11 include the built-in UsbNcm Host Device driver, though Windows sometimes fails to bind it automatically to custom TinyUSB/Pico firmware. 
 
-How to Manually Bind the Built-in NCM Driver. If your Pico shows up under Other devices in Device Manager with a yellow warning icon (often labeled TinyUSB NCM or CDC NCM), assign the built-in Microsoft driver manually:
-    - Open Device Manager. Right-click the Windows Start button and select Device Manager. 
-    - Locate the Pico. Expand Other devices, right-click your unrecognized Pico/NCM device, and select Update driver. 
-    - Browse locally. Click Browse my computer for drivers, then select Let me pick from a list of available drivers on my computer.
-    - Select Network adapters. Scroll down, select Network adapters, and click Next. 
-    - Choose the Microsoft NCM driver. Under Manufacturer, select Microsoft. Under Model, select UsbNcm Host Device (or USB NCM Host Device). 
-    - Confirm installation. Click Next, accept any compatibility warning by clicking Yes, and close the wizard. Your Pico will now appear as a network interface under Network adapters
+To get a Raspberry Pi Pico (or Pico W / Pico 2) running a CDC NCM (Network Control Model) Ethernet-over-USB connection working on Windows, you do not need to download a separate third-party driver. Windows 10 (version 1903+) and Windows 11 include the built-in **UsbNcm Host Device** driver, though Windows sometimes fails to bind it automatically to custom TinyUSB/Pico firmware.
+
+### How to Manually Bind the Built-in NCM Driver in Windows
+
+If your Pico shows up under **Other devices** in Device Manager with a yellow warning icon (often labeled *TinyUSB NCM* or *CDC NCM*), assign the built-in Microsoft driver manually:
+
+1. **Open Device Manager.** Right-click the Windows Start button and select **Device Manager**.
+2. **Locate the Pico.** Expand **Other devices**, right-click your unrecognized Pico/NCM device, and select **Update driver**.
+3. **Browse locally.** Click **Browse my computer for drivers**, then select **Let me pick from a list of available drivers on my computer**.
+4. **Select Network adapters.** Scroll down, select **Network adapters**, and click **Next**.
+5. **Choose the Microsoft NCM driver.**
+   * Under **Manufacturer**, select **Microsoft**.
+   * Under **Model**, select **UsbNcm Host Device** (or **USB NCM Host Device**).
+6. **Confirm installation.** Click **Next**, accept any compatibility warning by clicking **Yes**, and close the wizard. Your Pico will now appear as a network interface under **Network adapters**.
 
 ----
 
