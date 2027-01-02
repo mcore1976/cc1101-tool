@@ -63,7 +63,7 @@ Following commands are available :
 
     tx  <hex-vals>               // Send the packet of max 60 bytes < hex values > hex values over RF 
 
-    jam                          // Enable or disable continous jamming on selected band with selected modulation etc... 
+    jam                          // Enable or disable continuous jamming on selected band with selected modulation etc... 
 
     brute <usec> <nb-of-bits>    // Brute force garage gate with <number-of-bits> keyword where symbol length is <microseconds>
 
@@ -336,7 +336,7 @@ Change log :
 30.06.2023
 - added debug message during CC1101 startup
 - corrected EEPROM usage for ESP32 chip based Arduino - ESP32 has 512 bytes, ESP8266 has 4096 bytes
-- added ESP32-WROOM version ( I have tested it succesfully with my own board )
+- added ESP32-WROOM version ( I have tested it successfully with my own board )
 - added ESP8266 - WEMOS D1 Mini version
 
 08.07.2023
